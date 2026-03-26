@@ -41,12 +41,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/app/generated/prisma
-
-/generated/prisma
-
-/prisma
-
-prisma.config.ts
-
 .react-email/
