@@ -7,7 +7,7 @@ export async function GET(
 ) {
   const { id } = await params;
   const user = await prisma.user.findUnique({
-    where: { id: parseInt(id) },
+    where: { id: id },
   });
 
   if (!user)
@@ -22,7 +22,7 @@ export async function PUT(
   const body = await request.json();
 
   const { id } = await params;
-  const user = await prisma.user.findUnique({ where: { id: parseInt(id) } });
+  const user = await prisma.user.findUnique({ where: { id: id } });
 
   if (!user)
     return NextResponse.json({ error: "user does not exist" }, { status: 404 });
@@ -41,7 +41,7 @@ export async function DELETE(
 ) {
   const { id } = await params;
 
-  const user = await prisma.user.findUnique({ where: { id: parseInt(id) } });
+  const user = await prisma.user.findUnique({ where: { id: id } });
 
   if (!user)
     return NextResponse.json({ error: "user does not exist" }, { status: 404 });
